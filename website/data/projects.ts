@@ -52,14 +52,14 @@ export const projects: Project[] = [
     period: "2026",
     team: "Individual",
     metrics: [
-      { value: "1 of 350", label: "WWDC26 Swift Student Challenge winners worldwide (8 in Taiwan)" },
+      { value: "1 of 350", label: "WWDC26 Swift Student Challenge winners worldwide" },
       { value: "20", label: "classic pedals voiced after their circuits, plus 5 amps" },
       { value: "132–135 dB", label: "SNR of the Neural Amp Modeler port against the reference renderer" },
       { value: "~59×", label: "real time for an 11-stage board; the 99.9th-percentile buffer under 0.5 ms of its 2.67 ms budget" },
     ],
     title: "RiffNode",
     shortDesc: "A visual guitar effects playground for iPad and Mac — on device, offline",
-    overview: "A guitar effects studio built entirely from native Apple frameworks — an Apple WWDC26 Swift Student Challenge Winner, one of 8 in Taiwan and 350 worldwide.",
+    overview: "A guitar effects studio built entirely from native Apple frameworks — an Apple WWDC26 Swift Student Challenge Winner, one of 350 worldwide.",
     story: [
       {
         title: "See your sound",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
   },
   {
     id: "volleyball",
-    role: "Team lead (capstone), then sole researcher",
+    role: "Capstone team member, then sole researcher",
     period: "Nov. 2024 – present",
     team: "3-person capstone team, then solo",
     metrics: [
@@ -150,11 +150,11 @@ export const projects: Project[] = [
     story: [
       {
         title: "The capstone",
-        summary: "My NTOU CSE senior project: a three-person team I led, with half of the work.",
+        summary: "My NTOU CSE senior project, built by a team of three, with half of the work mine.",
         points: [
           { label: "Ball tracking", text: "VballNet, with in/out landing judgment." },
           { label: "Action detection", text: "A YOLOv11m detector for five actions — 0.945 validation mAP@0.5 over 24,806 images from two public datasets." },
-          { label: "Two awards", text: "Silver in the Software Development Special Award and an Honorable Mention, among 42 teams." },
+          { label: "Silver award", text: "Second place in the department’s Software Development Special Award, among 42 teams." },
         ],
         media: [
           { src: "/videos/volleyball-demo.mp4", kind: "video", poster: "/images/projects/volleyball.jpg", caption: "The capstone version (2025): ball tracking and action recognition in the first web app" },
@@ -262,36 +262,38 @@ export const projects: Project[] = [
     period: "Aug. 2026 – present",
     team: "Individual",
     metrics: [
-      { value: "99.3%", label: "intended-tone balanced accuracy (chance 33.3%)" },
-      { value: "87.3%", label: "source combination still decodable (chance 50%)" },
+      { value: "42.5% → 94.2%", label: "source accuracy after linear removal: a linear probe at chance, an MLP probe still reading it" },
+      { value: "R ≈ 1.02", label: "a source swap against a content swap, per unit of embedding motion — no source-specific effect" },
       { value: "2,040", label: "published Fx embeddings audited" },
     ],
     title: "ToneLeak",
-    shortDesc: "Does guitar tone transfer steal your touch? — independent research",
-    overview: "Ongoing independent research: do guitar-tone models change only the requested production tone — or also the playing that should stay the player’s own, like bends, vibrato, attack and dynamics?",
+    shortDesc: "Why linear disentanglement fails in reference-conditioned guitar tone models — independent research",
+    overview: "Ongoing independent research: when a guitar-tone model is conditioned on a reference recording, can standard disentanglement remove the source information that reference carries — and does that information change what the model plays back?",
     story: [
       {
         title: "The method",
-        diagram: { name: "toneleak-design", caption: "The pilot audit: the same playing through three amp models, then probes on the embeddings and a reference swap downstream" },
+        diagram: { name: "toneleak-design", caption: "From published embeddings to a trained conditioning model: probes read what the representation holds, then removal methods and reference swaps test whether it can be taken out and whether it matters" },
         points: [
-          { label: "Counterfactual ground truth", text: "A deterministic effect applied to the exact same DI performance, so nothing about the playing can differ." },
-          { label: "Public-model audit", text: "340 matched contents across two source combinations, 680 DI renders through three OpenAmp models, 2,040 published Fx embeddings." },
+          { label: "Counterfactual audit", text: "Paired reference swaps against deterministic same-DI renders, so the playing itself never changes." },
+          { label: "Public components", text: "340 matched Guitar-TECHS contents across two source combinations, 680 DI renders through three OpenAmp models, 2,040 published Fx embeddings." },
+          { label: "Preregistered", text: "Decision rules frozen before their numbers existed, with an on-manifold content-swap control and a matched-norm random control." },
         ],
       },
       {
-        title: "What the pilot found",
+        title: "What it found",
+        summary: "Removing the information linearly removes only its linear view.",
         points: [
-          { label: "Tone-informative", text: "Intended tone decodes at 99.3% balanced accuracy (chance 33.3%)." },
-          { label: "Not source-invariant", text: "The source combination stays decodable: 87.3% overall, 94.3–100% within a fixed tone." },
-          { label: "Causal", text: "Swapping the reference, query and tone fixed, shifts RMS envelopes by 3.83 dB (95% CI 3.28–4.39)." },
+          { label: "Tone-useful, source-decodable", text: "Intended tone decodes at 99.3% balanced accuracy, the source combination at 87.3% (chance 33.3% and 50%)." },
+          { label: "Linear removal fails", text: "Training-time projection takes a linear source probe from 82.6% to 42.5% — chance — while an MLP probe on the same embeddings still reads 94.2%." },
+          { label: "So does an adversary", text: "A DANN-style adversary drives its own accuracy to chance, yet a fresh probe still reads 90.6%." },
         ],
       },
       {
-        title: "A negative result",
+        title: "Negative results, reported",
         points: [
-          { label: "Projection", text: "Removing five source-predictive dimensions cuts source accuracy from 82.6% to 47.3%." },
-          { label: "Its cost", text: "Same-DI target error rises 53–78% — so it is not a mitigation, and is reported as one that failed." },
-          { label: "Scope", text: "Player, guitar, pickup and session stay confounded; no claim of pure performer leakage." },
+          { label: "No source-specific effect", text: "Per unit of embedding motion, swapping the reference source does what swapping its content does (R ≈ 1.02, preregistered verdict B)." },
+          { label: "No vibrato theft", text: "Vibrato and pitch-contour differences are about 0.55 cents, far below what listeners hear — the “steals your touch” framing is retired." },
+          { label: "Scope", text: "Player, guitar, pickup and session are confounded in the data, so every claim is about removability, never attribution to a performer." },
         ],
       },
     ],

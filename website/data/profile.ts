@@ -108,7 +108,7 @@ export const experience: Experience[] = [
       "Trained YOLOPX, a multi-task panoptic driving perception network doing object detection, drivable-area segmentation and lane segmentation in a single forward pass — reaching 0.972 mIoU (drivable area), 0.793 mIoU (lane) and 0.838 mAP@0.5 over 4 classes after 200 epochs on ITRI's in-house driving dataset",
       "Extended the open-source YOLOPX codebase by ~1,900 lines (6 files rewritten, 5 added) for ITRI's data format, building a YOLO-segmentation loader and a Mosaic/MixUp/Albumentations augmentation pipeline to replace one that handled BDD100K only",
       "Owned the edge deployment path: network pruning, ONNX export, a tool resolving dynamic convolution-bias subgraphs that blocked TensorRT conversion, a TensorRT/PyCUDA engine for NVIDIA Jetson Nano (~15 FPS inference, ~11 FPS end to end), and image + detection streaming to a desktop PC over ZMQ/ROS",
-      "Delivered a command-line batch-inference tool for ARTC (Automotive Research & Testing Center) running the trained model across image and video datasets including a new rainy-weather set; separately reproduced and benchmarked YOLOP, YOLOPv2, YOLOPX and A-YOLOM to identify deployment-viable designs",
+      "Delivered a command-line batch-inference tool for ARTC (Automotive Research & Testing Center) running the trained model across image and video datasets including a new rainy-weather set; presented the YOLOP, YOLOPv2, YOLOPX and A-YOLOM papers at weekly research reviews",
     ],
   },
 ];
@@ -124,7 +124,7 @@ export const awards: Award[] = [
     title: "Apple WWDC26 Swift Student Challenge — Winner",
     date: "2026",
     detail:
-      "One of 8 winners in Taiwan and 350 worldwide, for RiffNode. Covered by CNA, UDN, Liberty Times, ETtoday and TechNews.",
+      "One of 350 winners worldwide, for RiffNode. Covered by CNA, UDN, Liberty Times, ETtoday and TechNews.",
     href: "/portfolio/riffnode",
     photos: [
       { src: "/images/awards/wwdc26-apple-park.jpg", alt: "The Swift Student Challenge winners' wall at Apple Park" },
@@ -133,14 +133,13 @@ export const awards: Award[] = [
     ],
   },
   {
-    title: "NTOU CSE Capstone Competition — Silver, Software Development Special Award · Honorable Mention",
+    title: "NTOU CSE Capstone Competition — Silver, Software Development Special Award",
     date: "Dec. 2025",
     detail:
-      "Two awards among 42 teams for the Volleyball Match Analysis System, built by a three-person team I led — Silver, second place in the Software Development Special Award.",
+      "Silver — second place in the Software Development Special Award, among 42 teams — for the Volleyball Match Analysis System, a three-person capstone.",
     href: "/portfolio/volleyball",
     photos: [
       { src: "/images/awards/capstone-silver.jpg", alt: "Certificate: Silver, Software Development Special Award, 2025 capstone competition" },
-      { src: "/images/awards/capstone-honorable.jpg", alt: "Certificate: Honorable Mention, 2025 capstone competition" },
     ],
   },
 ];

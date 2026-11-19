@@ -144,7 +144,7 @@ const diagrams: Record<string, Diagram> = {
       ["editor", "out"],
     ],
   },
-  // From the ToneLeak paper's abstract and Tables 1–3.
+  // From the ToneLeak README: the representation audit, then the trained model.
   "toneleak-design": {
     width: 1000,
     height: 300,
@@ -156,8 +156,8 @@ const diagrams: Record<string, Diagram> = {
       { id: "crunch", x: 470, y: 150, label: "crunch", note: "OpenAmp", tone: "blue" },
       { id: "high", x: 470, y: 240, label: "high gain", note: "OpenAmp", tone: "blue" },
       { id: "emb", x: 660, y: 150, label: "embeddings", note: "2,040 Fx · 64-dim" },
-      { id: "probe", x: 850, y: 60, label: "probes", note: "source still 87.3%", tone: "red" },
-      { id: "swap", x: 850, y: 240, label: "reference swap", note: "RMS shift 3.83 dB", tone: "red" },
+      { id: "probe", x: 850, y: 60, label: "probes", note: "linear and MLP", tone: "red" },
+      { id: "model", x: 850, y: 240, label: "FiLM-GCN", note: "removal · swaps", tone: "red" },
     ],
     edges: [
       ["contents", "di"],
@@ -168,7 +168,7 @@ const diagrams: Record<string, Diagram> = {
       ["crunch", "emb"],
       ["high", "emb"],
       ["emb", "probe"],
-      ["emb", "swap"],
+      ["emb", "model"],
     ],
   },
   // From the volleyball-analysis README's pipeline.

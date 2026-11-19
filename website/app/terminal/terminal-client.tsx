@@ -222,8 +222,8 @@ export default function Terminal() {
             <p className="text-emerald-400">WWDC26 Swift Student Challenge — Winner</p>
             <p className="text-zinc-300">
               RiffNode, an AI guitar effects studio built entirely with native Apple
-              frameworks, was selected as one of 8 winning submissions in Taiwan
-              (350 worldwide) and covered by UDN and CNA.
+              frameworks, was selected as one of 350 winning submissions worldwide
+              and covered by UDN and CNA.
             </p>
             <p className="text-zinc-500">
               details: <span className="text-amber-400">open riffnode</span>

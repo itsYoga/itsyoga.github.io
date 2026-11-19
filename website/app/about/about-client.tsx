@@ -78,10 +78,11 @@ export default function About() {
                 </p>
                 <p className="text-lg md:text-xl leading-relaxed text-foreground/70">
                   At ITRI I trained and deployed multi-task driving-perception models down to a Jetson Nano.
-                  I led my capstone team&apos;s volleyball analysis system, which won the department&apos;s
+                  My capstone team&apos;s volleyball analysis system won the department&apos;s
                   Software Development Silver Award, and I have kept building it as a research project —
                   from one camera to the court in metres, tracked players and 3D ball flights. Lately I have been
-                  auditing whether guitar-tone models quietly change a player&apos;s touch, and building Soredemo, a Mac
+                  testing whether standard disentanglement can remove the source information a guitar-tone model&apos;s
+                  reference carries, and building Soredemo, a Mac
                   screen recorder whose recordings your own coding agent cuts into launch videos. I like working across the stack — on-device ML,
                   audio DSP, systems Swift — and turning hard problems into things people can actually use.
                 </p>
