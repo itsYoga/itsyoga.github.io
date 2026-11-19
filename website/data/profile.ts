@@ -40,7 +40,9 @@ export interface Certificate {
   detail: string;
   date: string;
   /** Cropped to leave out personal data (date of birth, registration numbers, others' names). */
-  image: string;
+  image?: string;
+  /** Shown large in place of a picture, for a result with no certificate to show. */
+  figure?: string;
 }
 
 export interface LifePhoto {
@@ -72,6 +74,10 @@ export const education: Education[] = [
           "Computer Organization", "Computer Networks", "Linear Algebra", "Probability Theory",
         ],
       },
+      {
+        title: "Auditing at National Taiwan University (Fall 2026)",
+        courses: ["Deep Learning for Music Analysis and Generation — Prof. Yi-Hsuan Yang"],
+      },
     ],
   },
   {
@@ -94,14 +100,14 @@ export const experience: Experience[] = [
   },
   {
     company: "ITRI (Industrial Technology Research Institute)",
-    role: "AI Image Recognition Intern",
-    department: "Electronics and Optoelectronics Research Laboratories",
+    role: "AI Image Recognition Intern (research)",
+    department: "Electronic and Optoelectronic System Research Laboratories",
     location: "Hsinchu, Taiwan",
-    period: "Jun. 2025 – Aug. 2025",
+    period: "Jul. 2025 – Aug. 2025",
     highlights: [
       "Trained YOLOPX, a multi-task panoptic driving perception network doing object detection, drivable-area segmentation and lane segmentation in a single forward pass — reaching 0.972 mIoU (drivable area), 0.793 mIoU (lane) and 0.838 mAP@0.5 over 4 classes after 200 epochs on ITRI's in-house driving dataset",
       "Extended the open-source YOLOPX codebase by ~1,900 lines (6 files rewritten, 5 added) for ITRI's data format, building a YOLO-segmentation loader and a Mosaic/MixUp/Albumentations augmentation pipeline to replace one that handled BDD100K only",
-      "Owned the edge deployment path: network pruning, ONNX export, a tool resolving dynamic convolution-bias subgraphs that blocked TensorRT conversion, a TensorRT/PyCUDA engine for NVIDIA Jetson Nano, and image + detection streaming to a desktop PC over Ethernet/ROS at 30 FPS with sub-50ms latency",
+      "Owned the edge deployment path: network pruning, ONNX export, a tool resolving dynamic convolution-bias subgraphs that blocked TensorRT conversion, a TensorRT/PyCUDA engine for NVIDIA Jetson Nano (~15 FPS inference, ~11 FPS end to end), and image + detection streaming to a desktop PC over ZMQ/ROS",
       "Delivered a command-line batch-inference tool for ARTC (Automotive Research & Testing Center) running the trained model across image and video datasets including a new rainy-weather set; separately reproduced and benchmarked YOLOP, YOLOPv2, YOLOPX and A-YOLOM to identify deployment-viable designs",
     ],
   },
@@ -121,16 +127,16 @@ export const awards: Award[] = [
       "One of 8 winners in Taiwan and 350 worldwide, for RiffNode. Covered by CNA, UDN, Liberty Times, ETtoday and TechNews.",
     href: "/portfolio/riffnode",
     photos: [
+      { src: "/images/awards/wwdc26-apple-park.jpg", alt: "The Swift Student Challenge winners' wall at Apple Park" },
       { src: "/images/awards/wwdc26-keynote.jpg", alt: "WWDC26 keynote: the winners' wall with Yu-Jia, Taiwan highlighted" },
       { src: "/images/awards/ssc-certificate.jpg", alt: "Swift Student Challenge 2026 winner certificate" },
-      { src: "/images/awards/wwdc26-apple-park.jpg", alt: "The Swift Student Challenge winners' wall at Apple Park" },
     ],
   },
   {
     title: "NTOU CSE Capstone Competition — Silver, Software Development Special Award · Honorable Mention",
     date: "Dec. 2025",
     detail:
-      "Two awards for the Volleyball Match Analysis System, built by a three-person team I led.",
+      "Two awards among 42 teams for the Volleyball Match Analysis System, built by a three-person team I led — Silver, second place in the Software Development Special Award.",
     href: "/portfolio/volleyball",
     photos: [
       { src: "/images/awards/capstone-silver.jpg", alt: "Certificate: Silver, Software Development Special Award, 2025 capstone competition" },
@@ -148,6 +154,12 @@ export const lifePhotos: LifePhoto[] = [
 ];
 
 export const certificates: Certificate[] = [
+  {
+    title: "CPE — Collegiate Programming Examination",
+    detail: "5 of 7 problems solved",
+    date: "Dec. 2022",
+    figure: "5 / 7",
+  },
   {
     title: "TOEIC Listening & Reading — 920",
     detail: "Listening 495 · Reading 425",

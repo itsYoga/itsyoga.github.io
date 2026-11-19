@@ -3,8 +3,79 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, Github, Newspaper } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import { projects, type Media, type Project, type StorySection } from "@/data/projects";
 import AwardBadge from "@/components/AwardBadge";
+import SketchDiagram from "@/components/SketchDiagram";
+
+function MediaFigure({ item }: { item: Media }) {
+  return (
+    <figure>
+      <div className="rounded-lg overflow-hidden border border-border/50 bg-accent/30">
+        {item.kind === "video" ? (
+          <video controls muted playsInline preload="none" poster={item.poster} className="w-full h-auto">
+            <source src={item.src} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={item.src} alt={item.caption} loading="lazy" className="w-full h-auto" />
+        )}
+      </div>
+      <figcaption className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.caption}</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * One part of the case study. Points sit beside their pictures, alternating
+ * sides; a section without pictures spreads its points over two columns.
+ */
+function StoryBlock({ section, index }: { section: StorySection; index: number }) {
+  const hasMedia = !!section.media?.length;
+  const points = (
+    <ul className={hasMedia ? "space-y-5" : "grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5"}>
+      {section.points.map((point) => (
+        <li key={point.label} className="border-l-2 border-primary/40 pl-4">
+          <p className="font-semibold text-foreground">{point.label}</p>
+          <p className="mt-1 text-muted-foreground leading-relaxed">{point.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5 }}
+      className="pt-14 md:pt-20"
+    >
+      <div className="mb-6 md:mb-8">
+        <span className="font-mono text-xs tracking-[0.2em] text-primary">{String(index + 1).padStart(2, "0")}</span>
+        <h2 className="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">{section.title}</h2>
+        {section.summary && (
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-foreground/70">{section.summary}</p>
+        )}
+      </div>
+      {section.diagram && (
+        <div className="mb-10 rounded-xl border-[1.5px] border-dashed border-border p-4 md:p-6">
+          <SketchDiagram name={section.diagram.name} caption={section.diagram.caption} />
+        </div>
+      )}
+      {hasMedia ? (
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-10 items-start">
+          <div className={`md:col-span-2 md:sticky md:top-24 ${index % 2 === 1 ? "md:order-2" : ""}`}>{points}</div>
+          <div className="md:col-span-3 space-y-6">
+            {section.media!.map((item) => (
+              <MediaFigure key={item.src} item={item} />
+            ))}
+          </div>
+        </div>
+      ) : (
+        points
+      )}
+    </motion.section>
+  );
+}
 
 export default function ProjectDetail({ project }: { project: Project }) {
   // Wraps around, so every page has a next and a previous project.
@@ -111,13 +182,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               </div>
             )}
 
-            <div className="space-y-4 mb-10 max-w-3xl">
-              {project.detailedDescription.split("\n\n").map((para, i) => (
-                <p key={i} className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                  {para}
-                </p>
-              ))}
-            </div>
+            <p className="text-lg md:text-xl leading-relaxed text-foreground/75 mb-8 max-w-3xl">{project.overview}</p>
 
             {/* Tech */}
             <div className="flex flex-wrap gap-2 mb-10">
@@ -167,49 +232,33 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   {item.label}
                 </a>
               ))}
-              {project.news?.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-border rounded-full hover:bg-accent transition-colors"
-                >
-                  <Newspaper className="w-4 h-4" />
-                  {item.label}
-                </a>
-              ))}
             </div>
+
+            {/* Press: one quiet line, so a long list does not push the story down */}
+            {project.news && project.news.length > 0 && (
+              <p className="mt-5 flex flex-wrap items-center gap-x-1 gap-y-1.5 text-sm text-muted-foreground">
+                <Newspaper className="w-4 h-4 mr-1" aria-hidden="true" />
+                <span className="mr-1">In the press:</span>
+                {project.news.map((item, i) => (
+                  <span key={item.href}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground/80 underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                    {i < project.news!.length - 1 && <span className="ml-1 text-muted-foreground/50">·</span>}
+                  </span>
+                ))}
+              </p>
+            )}
           </motion.div>
 
-          {/* Gallery */}
-          {project.gallery && project.gallery.length > 0 && (
-            <section className="mt-16">
-              <h2 className="pill-label mb-6">Gallery</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {project.gallery.map((item) => (
-                  <motion.figure
-                    key={item.src}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <div className="rounded-xl overflow-hidden border border-border/50 bg-accent/30">
-                      {item.kind === "video" ? (
-                        <video controls muted playsInline preload="none" poster={item.poster} className="w-full h-auto">
-                          <source src={item.src} type="video/mp4" />
-                        </video>
-                      ) : (
-                        <img src={item.src} alt={item.caption} loading="lazy" className="w-full h-auto" />
-                      )}
-                    </div>
-                    <figcaption className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{item.caption}</figcaption>
-                  </motion.figure>
-                ))}
-              </div>
-            </section>
-          )}
+          {project.story?.map((section, i) => (
+            <StoryBlock key={section.title} section={section} index={i} />
+          ))}
 
           {/* Previous / next */}
           <nav aria-label="More projects" className="mt-20 pt-8 border-t border-border grid grid-cols-2 gap-4">

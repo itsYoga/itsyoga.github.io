@@ -40,6 +40,14 @@ const lineSeedSans = localFont({
   display: "swap",
 });
 
+// Virgil, Excalidraw's hand-drawn face (OFL), inside the sketch diagrams only;
+// everything else is LINE Seed.
+const virgil = localFont({
+  src: "../public/fonts/virgil.woff2",
+  variable: "--font-virgil",
+  display: "swap",
+});
+
 const siteUrl = "https://yujialiang.com";
 
 export const metadata: Metadata = {
@@ -105,7 +113,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${lineSeedSans.variable} antialiased`} style={{ fontFamily: "var(--font-line-seed), system-ui, sans-serif" }}>
+      <body className={`${lineSeedSans.variable} ${virgil.variable} antialiased`} style={{ fontFamily: "var(--font-line-seed), system-ui, sans-serif" }}>
         <Navigation />
         <div className="pt-11">
           {children}

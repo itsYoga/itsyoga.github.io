@@ -81,8 +81,8 @@ export default function About() {
                   I led my capstone team&apos;s volleyball analysis system, which won the department&apos;s
                   Software Development Silver Award, and I have kept building it as a research project —
                   from one camera to the court in metres, tracked players and 3D ball flights. Lately I have been
-                  auditing whether guitar-tone models quietly change a player&apos;s touch, and building a macOS
-                  app whose architecture the compiler enforces. I like working across the stack — on-device ML,
+                  auditing whether guitar-tone models quietly change a player&apos;s touch, and building Soredemo, a Mac
+                  screen recorder whose recordings your own coding agent cuts into launch videos. I like working across the stack — on-device ML,
                   audio DSP, systems Swift — and turning hard problems into things people can actually use.
                 </p>
               </div>
@@ -197,30 +197,40 @@ export default function About() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="pill-label mb-6">Certificates &amp; Volunteering</h2>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
-                {certificates.map((cert) => (
-                  <a
-                    key={cert.title}
-                    href={cert.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block"
-                  >
-                    <div className="aspect-[4/3] rounded-xl border border-border/60 bg-accent/30 p-3 overflow-hidden group-hover:border-border transition-colors">
-                      <img
-                        src={cert.image}
-                        alt={`${cert.title} certificate`}
-                        loading="lazy"
-                        className="w-full h-full object-contain drop-shadow-sm"
-                      />
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-8">
+                {certificates.map((cert) => {
+                  const body = (
+                    <>
+                      <div className="aspect-[4/3] rounded-xl border border-border/60 bg-accent/30 p-3 overflow-hidden group-hover:border-border transition-colors">
+                        {cert.image ? (
+                          <img
+                            src={cert.image}
+                            alt={`${cert.title} certificate`}
+                            loading="lazy"
+                            className="w-full h-full object-contain drop-shadow-sm"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-4xl font-bold text-primary">{cert.figure}</div>
+                        )}
+                      </div>
+                      <div className="mt-3 text-xs text-muted-foreground tabular-nums">{cert.date}</div>
+                      <h3 className="mt-0.5 text-sm font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+                        {cert.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
+                    </>
+                  );
+                  // Only a result with a picture links anywhere: there is nothing else to open.
+                  return cert.image ? (
+                    <a key={cert.title} href={cert.image} target="_blank" rel="noopener noreferrer" className="group block">
+                      {body}
+                    </a>
+                  ) : (
+                    <div key={cert.title} className="group">
+                      {body}
                     </div>
-                    <div className="mt-3 text-xs text-muted-foreground tabular-nums">{cert.date}</div>
-                    <h3 className="mt-0.5 text-sm font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
-                      {cert.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
-                  </a>
-                ))}
+                  );
+                })}
               </div>
             </motion.section>
 
@@ -297,7 +307,8 @@ export default function About() {
                             {group.courses.map((course, i) => (
                               <span key={course}>
                                 {i > 0 && <span className="mx-1.5 text-muted-foreground/40" aria-hidden="true">· </span>}
-                                <span className="whitespace-nowrap">{course}</span>
+                                {/* Short names never break mid-name; a long one wraps rather than overflow a phone. */}
+                                <span className={course.length > 32 ? "" : "whitespace-nowrap"}>{course}</span>
                               </span>
                             ))}
                           </p>
@@ -393,19 +404,21 @@ export default function About() {
                     <a
                       href={site.resume}
                       download
+                      aria-label="Download resume"
                       className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg hover:bg-accent transition-colors"
                     >
                       <Download className="w-4 h-4" />
-                      Download
+                      <span className="hidden sm:inline">Download</span>
                     </a>
                     <a
                       href={site.resume}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="Open resume"
                       className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg hover:bg-accent transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      Open
+                      <span className="hidden sm:inline">Open</span>
                     </a>
                   </div>
                 </div>
