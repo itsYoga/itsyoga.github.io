@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site, socials } from "@/data/site";
+import { socials } from "@/data/site";
+import { joinEmail } from "@/lib/email";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
@@ -19,7 +20,7 @@ export default function EasterEggs() {
       "font-size:16px;font-weight:700",
       "font-size:12px",
       `${socials.github}/itsyoga.github.io`,
-      site.email
+      joinEmail()
     );
 
     let progress = 0;

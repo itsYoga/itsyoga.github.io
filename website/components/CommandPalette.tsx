@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, Copy, FileText, FolderGit2, Search, SquareTerminal, AppWindow } from "lucide-react";
 import { projects } from "@/data/projects";
 import { pages, site, socials } from "@/data/site";
+import { joinEmail } from "@/lib/email";
 
 /** Other components open the palette by dispatching this event. */
 export const OPEN_PALETTE = "open-command-palette";
@@ -59,13 +60,14 @@ export default function CommandPalette() {
       {
         id: "copy-email",
         label: "Copy email address",
-        hint: site.email,
+        hint: "copies to the clipboard",
         group: "Actions",
         icon: Copy,
         keywords: "contact mail",
         run: async () => {
-          await navigator.clipboard.writeText(site.email);
-          setNotice(`Copied ${site.email}`);
+          const email = joinEmail();
+          await navigator.clipboard.writeText(email);
+          setNotice(`Copied ${email}`);
         },
       },
       { id: "resume", label: "Open resume", hint: "PDF", group: "Actions", icon: FileText, keywords: "cv", run: visit(site.resume) },

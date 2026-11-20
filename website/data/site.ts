@@ -4,7 +4,10 @@
 export const site = {
   name: "YuJia Liang",
   url: "https://yujialiang.com",
-  email: "ch993115@gmail.com",
+  // The address in two parts, joined only in the browser (lib/email.ts), so it
+  // never appears whole in the HTML or the scripts a scraper reads.
+  emailUser: "ch993115",
+  emailDomain: "gmail.com",
   resume: "/YuJia_resume.pdf",
 };
 

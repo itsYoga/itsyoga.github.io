@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { projects as projectData } from "@/data/projects";
 import { site, socials as siteSocials } from "@/data/site";
+import { joinEmail } from "@/lib/email";
 
 const PROMPT = "yujia@yujialiang.com:~$";
 
@@ -164,7 +165,7 @@ export default function Terminal() {
         if (arg === "contact.txt") {
           return (
             <div className="space-y-1">
-              <p>email     : {link(`mailto:${site.email}`, site.email)}</p>
+              <p>email     : {link(`mailto:${joinEmail()}`, joinEmail())}</p>
               <p>github    : {link(socials.github, "github.com/itsYoga")}</p>
               <p>linkedin  : {link(socials.linkedin, "yujia-liang")}</p>
               <p>instagram : {link(socials.instagram, "@yogaliang0702")}</p>
@@ -276,7 +277,7 @@ export default function Terminal() {
           return (
             <div className="space-y-1">
               <p className="text-emerald-400">[sudo] permission granted ✓</p>
-              <p>Excellent decision. Reach me at {link(`mailto:${site.email}`, site.email)}.</p>
+              <p>Excellent decision. Reach me at {link(`mailto:${joinEmail()}`, joinEmail())}.</p>
             </div>
           );
         }

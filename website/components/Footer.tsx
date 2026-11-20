@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
-import { site, socials } from "@/data/site";
+import { socials } from "@/data/site";
+import { useEmail } from "@/lib/email";
 
-const links = [
-  { href: `mailto:${site.email}`, icon: Mail, label: "Email" },
+const profiles = [
   { href: socials.github, icon: Github, label: "GitHub" },
   { href: socials.linkedin, icon: Linkedin, label: "LinkedIn" },
   { href: socials.instagram, icon: Instagram, label: "Instagram" },
@@ -14,6 +14,9 @@ const links = [
 
 export default function Footer() {
   const pathname = usePathname();
+  const email = useEmail();
+  // The address arrives once the page runs; until then the icon goes nowhere.
+  const links = [{ href: email ? `mailto:${email}` : "#", icon: Mail, label: "Email" }, ...profiles];
   // The terminal page is its own full-screen experience
   if (pathname.startsWith("/terminal")) return null;
 

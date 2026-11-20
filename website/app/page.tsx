@@ -6,6 +6,7 @@ import { Github, Linkedin, Instagram, Mail, ArrowUpRight, FileText } from "lucid
 import AwardBadge from "@/components/AwardBadge";
 import { projects } from "@/data/projects";
 import { site, socials } from "@/data/site";
+import { useEmail } from "@/lib/email";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,6 +33,7 @@ const featured = projects.slice(0, 3).map((p) => ({
 }));
 
 export default function Home() {
+  const email = useEmail();
   return (
     <main className="text-foreground selection:bg-primary selection:text-primary-foreground">
       {/* Hero */}
@@ -61,7 +63,7 @@ export default function Home() {
 
           <motion.div {...fadeUp(0.3)} className="flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:${site.email}`}
+              href={email ? `mailto:${email}` : undefined}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-foreground text-background text-sm font-semibold hover:bg-primary transition-colors"
             >
               <Mail className="w-4 h-4" />
@@ -165,11 +167,11 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:${site.email}`}
+              href={email ? `mailto:${email}` : undefined}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-foreground text-background text-sm font-semibold hover:bg-primary transition-colors"
             >
               <Mail className="w-4 h-4" />
-              {site.email}
+              {email ?? "Email me"}
             </a>
           </div>
         </div>
