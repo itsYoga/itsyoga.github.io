@@ -7,6 +7,7 @@ export interface Education {
   location: string;
   period: string;
   logo?: string;
+  photo?: { src: string; alt: string; caption?: string };
   /** Courses worth naming, grouped as the resume groups them. */
   coursework?: { title: string; courses: string[] }[];
 }
@@ -60,6 +61,11 @@ export const education: Education[] = [
     location: "Keelung, Taiwan",
     period: "2022 – 2026",
     logo: "/images/schools/ntou.png",
+    photo: {
+      src: "/images/schools/ntou-graduation.jpg",
+      alt: "YuJia Liang in National Taiwan Ocean University graduation gown, Class of 2026",
+      caption: "Class of 2026",
+    },
     coursework: [
       {
         title: "Graduate-level coursework (9 courses, 27 credits)",

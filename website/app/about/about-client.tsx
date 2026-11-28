@@ -333,20 +333,49 @@ export default function About() {
                           <div className="text-xs">{edu.location}</div>
                         </div>
                       </div>
-                      {edu.coursework?.map((group) => (
-                        <div key={group.title} className="mt-4">
-                          <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{group.title}</h4>
-                          <p className="text-sm leading-relaxed text-foreground/80">
-                            {group.courses.map((course, i) => (
-                              <span key={course}>
-                                {i > 0 && <span className="mx-1.5 text-muted-foreground/40" aria-hidden="true">· </span>}
-                                {/* Short names never break mid-name; a long one wraps rather than overflow a phone. */}
-                                <span className={course.length > 32 ? "" : "whitespace-nowrap"}>{course}</span>
-                              </span>
+                      {(edu.coursework || edu.photo) && (
+                        <div className={edu.photo ? "mt-4 grid grid-cols-1 sm:grid-cols-[1fr_9.5rem] gap-5 items-start" : ""}>
+                          <div>
+                            {edu.coursework?.map((group, idx) => (
+                              <div key={group.title} className={edu.photo && idx === 0 ? "" : "mt-4"}>
+                                <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{group.title}</h4>
+                                <p className="text-sm leading-relaxed text-foreground/80">
+                                  {group.courses.map((course, i) => (
+                                    <span key={course}>
+                                      {i > 0 && <span className="mx-1.5 text-muted-foreground/40" aria-hidden="true">· </span>}
+                                      {/* Short names never break mid-name; a long one wraps rather than overflow a phone. */}
+                                      <span className={course.length > 32 ? "" : "whitespace-nowrap"}>{course}</span>
+                                    </span>
+                                  ))}
+                                </p>
+                              </div>
                             ))}
-                          </p>
+                          </div>
+                          {edu.photo && (
+                            <a
+                              href={edu.photo.src}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group block w-36 sm:w-full"
+                            >
+                              <div className="rounded-xl overflow-hidden border border-border/50 bg-accent/30 group-hover:border-border transition-colors">
+                                <img
+                                  src={edu.photo.src}
+                                  alt={edu.photo.alt}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-full aspect-[4/5] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                />
+                              </div>
+                              {edu.photo.caption && (
+                                <p className="mt-1.5 text-xs text-muted-foreground group-hover:text-foreground transition-colors">
+                                  {edu.photo.caption}
+                                </p>
+                              )}
+                            </a>
+                          )}
                         </div>
-                      ))}
+                      )}
                     </li>
                   ))}
                 </ol>
