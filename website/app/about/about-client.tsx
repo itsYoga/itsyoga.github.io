@@ -140,6 +140,34 @@ export default function About() {
                       ))}
                     </ul>
                     )}
+                    {exp.photos && exp.photos.length > 0 && (
+                      <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        {exp.photos.map((photo) => (
+                          <a
+                            key={photo.src}
+                            href={photo.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group block"
+                          >
+                            <div className="rounded-xl overflow-hidden border border-border/50 bg-accent/30 group-hover:border-border transition-colors">
+                              <img
+                                src={photo.src}
+                                alt={photo.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                              />
+                            </div>
+                            {photo.caption && (
+                              <p className="mt-1.5 text-xs text-muted-foreground leading-snug group-hover:text-foreground transition-colors">
+                                {photo.caption}
+                              </p>
+                            )}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

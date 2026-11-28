@@ -18,6 +18,7 @@ export interface Experience {
   location: string;
   period: string;
   highlights: string[];
+  photos?: { src: string; alt: string; caption?: string }[];
 }
 
 export interface Language {
@@ -106,6 +107,28 @@ export const experience: Experience[] = [
       "Owned the edge deployment path: network pruning, ONNX export, a tool resolving dynamic convolution-bias subgraphs that blocked TensorRT conversion, a TensorRT/PyCUDA engine for NVIDIA Jetson Nano (~15 FPS inference, ~11 FPS end to end), and image + detection streaming to a desktop PC over ZMQ/ROS",
       "Delivered a command-line batch-inference tool for ARTC (Automotive Research & Testing Center) running the trained model across image and video datasets including a new rainy-weather set; presented the YOLOP, YOLOPv2, YOLOPX and A-YOLOM papers at weekly research reviews",
     ],
+    photos: [
+      {
+        src: "/images/experience/itri-yolopx.jpg",
+        alt: "YOLOPX panoptic driving perception: drivable area, lane lines, and vehicle detection",
+        caption: "YOLOPX panoptic perception",
+      },
+      {
+        src: "/images/experience/itri-artc-rain.jpg",
+        alt: "Batch inference on ARTC rainy-weather street dataset",
+        caption: "ARTC rainy-weather inference",
+      },
+      {
+        src: "/images/experience/itri-ros.jpg",
+        alt: "Live Jetson Nano TensorRT detections streamed to desktop PC over ROS",
+        caption: "Jetson Nano TensorRT → ROS",
+      },
+      {
+        src: "/images/experience/itri-internship.jpg",
+        alt: "ITRI summer internship cohort",
+        caption: "ITRI summer internship",
+      },
+    ],
   },
 ];
 
@@ -129,13 +152,14 @@ export const awards: Award[] = [
     ],
   },
   {
-    title: "NTOU CSE Capstone Competition — Silver, Software Development Special Award",
+    title: "NTOU CSE Capstone Competition — Silver, Software Development Special Award · Honorable Mention",
     date: "Dec. 2025",
     detail:
-      "Silver — second place in the Software Development Special Award, among 42 teams — for the Volleyball Match Analysis System, a three-person capstone.",
+      "Two awards among 42 teams for the Volleyball Match Analysis System, a three-person capstone — Silver (second place) in the Software Development Special Award and Honorable Mention.",
     href: "/portfolio/volleyball",
     photos: [
       { src: "/images/awards/capstone-silver.jpg", alt: "Certificate: Silver, Software Development Special Award, 2025 capstone competition" },
+      { src: "/images/awards/capstone-honorable.jpg", alt: "Certificate: Honorable Mention, 2025 capstone competition" },
     ],
   },
 ];
