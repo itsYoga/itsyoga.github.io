@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { photoCollections, type Photo } from "@/data/photography";
@@ -52,6 +52,7 @@ function JustifiedRow({
                 src={photo.src}
                 alt={photo.alt}
                 loading={eager ? "eager" : "lazy"}
+                decoding="async"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02] group-hover:brightness-105"
               />
             </div>
@@ -67,6 +68,8 @@ function JustifiedRow({
 
 export default function Photography() {
   const [selected, setSelected] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
 
   // One flat list for the lightbox, so ← / → walk across collections.
   const allPhotos: FlatPhoto[] = useMemo(
@@ -77,7 +80,14 @@ export default function Photography() {
     []
   );
 
-  const open = (photo: FlatPhoto) => setSelected(allPhotos.findIndex((p) => p.src === photo.src));
+  const open = (photo: FlatPhoto) => {
+    returnFocus.current = document.activeElement as HTMLElement | null;
+    setSelected(allPhotos.findIndex((p) => p.src === photo.src));
+  };
+  const close = useCallback(() => {
+    setSelected(null);
+    returnFocus.current?.focus();
+  }, []);
   const step = useCallback(
     (delta: number) => setSelected((i) => (i === null ? i : (i + delta + allPhotos.length) % allPhotos.length)),
     [allPhotos.length]
@@ -86,7 +96,7 @@ export default function Photography() {
   useEffect(() => {
     if (selected === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") close();
       else if (e.key === "ArrowLeft") step(-1);
       else if (e.key === "ArrowRight") step(1);
     };
@@ -96,7 +106,7 @@ export default function Photography() {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [selected, step]);
+  }, [selected, step, close]);
 
   const current = selected === null ? null : allPhotos[selected];
 
@@ -119,7 +129,15 @@ export default function Photography() {
                 href={`#${c.id}`}
                 className="group flex items-center gap-2.5 rounded-full border border-border bg-card/60 py-1 pl-1 pr-3.5 hover:border-foreground/30 transition-colors"
               >
-                <img src={c.photos[0].src} alt="" loading="lazy" className="h-8 w-8 rounded-full object-cover" />
+                <img
+                  src={`/images/roll-thumbs/${c.id}.webp`}
+                  alt=""
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-8 w-8 rounded-full object-cover"
+                />
                 <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">{roll(i)}</span>
                 <span className="text-sm font-medium group-hover:text-primary transition-colors">{c.title}</span>
               </a>
@@ -169,11 +187,20 @@ export default function Photography() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 backdrop-blur-sm p-4 md:p-8"
-            onClick={() => setSelected(null)}
+            onClick={close}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+            }}
           >
             <button
               type="button"
-              onClick={() => setSelected(null)}
+              onClick={close}
               aria-label="Close"
               className="absolute top-4 right-4 md:top-6 md:right-6 p-2.5 rounded-full bg-foreground/10 border border-border/50 hover:bg-foreground/20 transition-colors"
             >

@@ -1,13 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, FileText, Github, Newspaper } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ExternalLink, FileText, Github, Newspaper, X } from "lucide-react";
 import { projects, type Media, type Project, type StorySection } from "@/data/projects";
 import AwardBadge from "@/components/AwardBadge";
 import SketchDiagram from "@/components/SketchDiagram";
 
-function MediaFigure({ item }: { item: Media }) {
+function MediaFigure({ item, onZoom }: { item: Media; onZoom: (src: string) => void }) {
   return (
     <figure>
       <div className="rounded-lg overflow-hidden border border-border/50 bg-accent/30">
@@ -16,7 +17,20 @@ function MediaFigure({ item }: { item: Media }) {
             <source src={item.src} type="video/mp4" />
           </video>
         ) : (
-          <img src={item.src} alt={item.caption} loading="lazy" className="w-full h-auto" />
+          <button
+            type="button"
+            onClick={() => onZoom(item.src)}
+            aria-label={`View full size: ${item.caption}`}
+            className="group block w-full cursor-zoom-in text-left"
+          >
+            <img
+              src={item.src}
+              alt={item.caption}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.015]"
+            />
+          </button>
         )}
       </div>
       <figcaption className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.caption}</figcaption>
@@ -28,7 +42,15 @@ function MediaFigure({ item }: { item: Media }) {
  * One part of the case study. Points sit beside their pictures, alternating
  * sides; a section without pictures spreads its points over two columns.
  */
-function StoryBlock({ section, index }: { section: StorySection; index: number }) {
+function StoryBlock({
+  section,
+  index,
+  onZoom,
+}: {
+  section: StorySection;
+  index: number;
+  onZoom: (src: string) => void;
+}) {
   const hasMedia = !!section.media?.length;
   const points = (
     <ul className={hasMedia ? "space-y-5" : "grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5"}>
@@ -66,7 +88,7 @@ function StoryBlock({ section, index }: { section: StorySection; index: number }
           <div className={`md:col-span-2 md:sticky md:top-24 ${index % 2 === 1 ? "md:order-2" : ""}`}>{points}</div>
           <div className="md:col-span-3 space-y-6">
             {section.media!.map((item) => (
-              <MediaFigure key={item.src} item={item} />
+              <MediaFigure key={item.src} item={item} onZoom={onZoom} />
             ))}
           </div>
         </div>
@@ -82,6 +104,58 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const index = projects.findIndex((p) => p.id === project.id);
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+
+  const gallery = useMemo(
+    () =>
+      (project.story ?? []).flatMap((s) =>
+        (s.media ?? []).filter((m) => m.kind !== "video")
+      ),
+    [project.story]
+  );
+
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  const openLightbox = useCallback(
+    (src: string) => {
+      const idx = gallery.findIndex((m) => m.src === src);
+      if (idx === -1) return;
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setLightboxIndex(idx);
+    },
+    [gallery]
+  );
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    returnFocus.current?.focus();
+  }, []);
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      if (gallery.length <= 1) return;
+      setLightboxIndex((i) => (i === null ? i : (i + delta + gallery.length) % gallery.length));
+    },
+    [gallery.length]
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [lightboxIndex, closeLightbox, stepLightbox]);
+
+  const activeImage = lightboxIndex === null ? null : gallery[lightboxIndex];
 
   return (
     <main className="min-h-screen">
@@ -257,7 +331,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </motion.div>
 
           {project.story?.map((section, i) => (
-            <StoryBlock key={section.title} section={section} index={i} />
+            <StoryBlock key={section.title} section={section} index={i} onZoom={openLightbox} />
           ))}
 
           {/* Previous / next */}
@@ -279,6 +353,88 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </nav>
         </div>
       </section>
+
+      <AnimatePresence>
+        {activeImage && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeImage.caption}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 backdrop-blur-sm p-4 md:p-8"
+            onClick={closeLightbox}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+            }}
+          >
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Close image preview"
+              className="absolute top-4 right-4 md:top-6 md:right-6 p-2.5 rounded-full bg-foreground/10 border border-border/50 hover:bg-foreground/20 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    stepLightbox(-1);
+                  }}
+                  className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-foreground/10 border border-border/50 hover:bg-foreground/20 transition-colors"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    stepLightbox(1);
+                  }}
+                  className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-foreground/10 border border-border/50 hover:bg-foreground/20 transition-colors"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </>
+            )}
+            <motion.figure
+              key={activeImage.src}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="flex max-w-5xl flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={activeImage.src}
+                alt={activeImage.caption}
+                className="max-h-[78vh] w-auto rounded-lg object-contain border border-border/40"
+              />
+              <figcaption className="mt-4 text-center max-w-2xl">
+                <p className="text-sm text-foreground/85">{activeImage.caption}</p>
+                {gallery.length > 1 && (
+                  <p className="mt-1 font-mono text-xs tracking-widest text-muted-foreground">
+                    {(lightboxIndex ?? 0) + 1} / {gallery.length}
+                  </p>
+                )}
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

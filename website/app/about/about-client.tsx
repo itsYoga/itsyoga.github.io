@@ -215,7 +215,11 @@ export default function About() {
                         )}
                       </div>
                       <div className="mt-3 text-xs text-muted-foreground tabular-nums">{cert.date}</div>
-                      <h3 className="mt-0.5 text-sm font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+                      <h3
+                        className={`mt-0.5 text-sm font-semibold leading-snug text-foreground ${
+                          cert.image ? "group-hover:text-primary transition-colors" : ""
+                        }`}
+                      >
                         {cert.title}
                       </h3>
                       <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
@@ -424,8 +428,32 @@ export default function About() {
                   </div>
                 </div>
 
-                {/* PDF Preview */}
-                <div className="bg-muted/20" style={{ height: '70vh', minHeight: '500px', maxHeight: '800px' }}>
+                {/* PDF Preview: mobile browsers clip/freeze multi-page PDF iframes, so show direct actions on small screens. */}
+                <div className="sm:hidden px-5 py-8 flex flex-col items-center text-center gap-4 bg-muted/15">
+                  <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
+                    2-page PDF with full education, ITRI internship, research, and project metrics.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={site.resume}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold hover:bg-primary transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      Open PDF
+                    </a>
+                    <a
+                      href={site.resume}
+                      download
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border text-sm font-semibold text-foreground/85 hover:bg-accent transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      Download
+                    </a>
+                  </div>
+                </div>
+                <div className="hidden sm:block bg-muted/20" style={{ height: '70vh', minHeight: '500px', maxHeight: '800px' }}>
                   <iframe
                     src="/YuJia_resume.pdf#toolbar=0"
                     className="w-full h-full"

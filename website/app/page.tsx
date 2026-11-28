@@ -38,25 +38,25 @@ export default function Home() {
     <main className="text-foreground selection:bg-primary selection:text-primary-foreground">
       {/* Hero */}
       <section className="flex items-center px-4">
-        <div className="max-w-5xl mx-auto w-full py-20 md:py-28 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
+        <div className="max-w-5xl mx-auto w-full py-14 md:py-28 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-12 lg:gap-16 items-center">
           <div>
           <motion.p
             {...fadeUp(0)}
-            className="text-sm uppercase tracking-widest text-muted-foreground mb-6"
+            className="text-xs sm:text-sm uppercase tracking-widest text-muted-foreground mb-6"
           >
-            AI Engineer &amp; Full-Stack Developer
+            AI &amp; Systems Engineer · Full-Stack Developer
           </motion.p>
 
           <motion.h1
             {...fadeUp(0.1)}
-            className="text-[clamp(3rem,8vw,6.5rem)] font-bold tracking-tighter leading-[0.95] mb-8"
+            className="text-[clamp(3rem,8vw,6.5rem)] font-bold tracking-tighter leading-[0.95] mb-6 md:mb-8"
           >
             YuJia Liang
           </motion.h1>
 
           <motion.p
             {...fadeUp(0.2)}
-            className="text-[clamp(1.1rem,1.8vw,1.5rem)] text-foreground/80 tracking-tight leading-relaxed max-w-2xl mb-10"
+            className="text-[clamp(1.1rem,1.8vw,1.5rem)] text-foreground/80 tracking-tight leading-relaxed max-w-2xl mb-8 md:mb-10"
           >
             Building intelligent systems. <span className="text-primary">Capturing the world.</span>
           </motion.p>
@@ -94,11 +94,14 @@ export default function Home() {
           </motion.div>
           </div>
 
-          <motion.div {...fadeUp(0.2)} className="hidden md:block w-[260px] lg:w-[300px]">
+          <motion.div
+            {...fadeUp(0.2)}
+            className="w-full max-w-[320px] sm:max-w-[360px] md:w-[260px] lg:w-[300px]"
+          >
             <img
               src="/images/projects/riffnode/interview.jpg"
               alt="YuJia Liang with a guitar and the RiffNode spectrum on a laptop"
-              className="w-full aspect-[4/5] object-cover rounded-2xl border border-border/50 shadow-lg"
+              className="w-full aspect-[4/3] md:aspect-[4/5] object-cover object-top rounded-2xl border border-border/50 shadow-lg"
             />
           </motion.div>
         </div>
@@ -162,7 +165,7 @@ export default function Home() {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">Let&apos;s work together</h2>
             <p className="text-muted-foreground max-w-md">
-              Open to internships, research collaborations, and interesting projects.
+              Open to full-time roles, research collaborations, and interesting projects.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">

@@ -50,6 +50,23 @@ const virgil = localFont({
 
 const siteUrl = "https://yujialiang.com";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "YuJia Liang",
+  url: siteUrl,
+  jobTitle: "AI & Systems Engineer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "National Taiwan Ocean University",
+  },
+  award: "Apple WWDC26 Swift Student Challenge Winner",
+  sameAs: [
+    "https://github.com/itsYoga",
+    "https://www.linkedin.com/in/yujia-liang-77ab022a7/",
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -112,6 +129,10 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className={`${lineSeedSans.variable} ${virgil.variable} antialiased`} style={{ fontFamily: "var(--font-line-seed), system-ui, sans-serif" }}>
         <Navigation />

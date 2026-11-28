@@ -74,10 +74,6 @@ export const education: Education[] = [
           "Computer Organization", "Computer Networks", "Linear Algebra", "Probability Theory",
         ],
       },
-      {
-        title: "Auditing at National Taiwan University (Fall 2026)",
-        courses: ["Deep Learning for Music Analysis and Generation — Prof. Yi-Hsuan Yang"],
-      },
     ],
   },
   {

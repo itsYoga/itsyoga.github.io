@@ -148,11 +148,12 @@
     overflow-x: hidden;
   }
 
-  /* Improve touch targets on mobile */
+  /* Keep generous touch targets for buttons on coarse pointers without
+     stretching inline prose links. */
   @media (pointer: coarse) {
-    button, a, [role="button"] {
-      min-height: 44px;
-      min-width: 44px;
+    button, [role="button"] {
+      min-height: 40px;
+      min-width: 40px;
     }
   }
 
@@ -204,5 +205,32 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-foreground);
+  }
+
+  /* Subtle dark scrollbar for the /terminal window */
+  .terminal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+  .terminal-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .terminal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .terminal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+  }
+  .terminal-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

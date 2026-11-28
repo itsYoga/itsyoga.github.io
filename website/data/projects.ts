@@ -345,12 +345,36 @@ export const projects: Project[] = [
   },
   {
     id: "ghote",
+    role: "Creator & developer",
     period: "2025",
+    team: "Open source",
+    metrics: [
+      { value: "88.75%", label: "test coverage across 521 automated tests" },
+      { value: "100% local", label: "RAG retrieval with on-device Transformers.js embeddings" },
+      { value: "CRDT", label: "real-time multiplayer editing over PartyKit and Yjs" },
+    ],
     title: "Ghote Notes",
     shortDesc: "Local-first, AI-powered note-taking for macOS",
     overview:
-      "Privacy-focused note-taking app with Tauri 2.0 and React 19. Features Obsidian-compatible markdown, Gemini AI integration, Lexical editor with slash commands, D3.js knowledge graph, local RAG with Transformers.js, and real-time collaboration.",
-    tech: ["Tauri", "React", "Rust", "D3.js", "Supabase"],
+      "Privacy-focused note-taking app built with Tauri 2.0, Rust, and React 19. Combines Obsidian-compatible Markdown, a Lexical slash-command editor, a D3.js knowledge graph, on-device RAG, and real-time collaboration.",
+    story: [
+      {
+        title: "Local-first architecture",
+        points: [
+          { label: "Native shell", text: "Built on Tauri 2.0 and Rust for fast startup, low memory footprint, and plain Obsidian-compatible Markdown files on disk." },
+          { label: "On-device RAG", text: "Local semantic search and retrieval using Transformers.js embeddings alongside Gemini AI assistance." },
+          { label: "Knowledge graph", text: "Interactive D3.js graph view over wiki-links and tags, paired with a Lexical editor and slash commands." },
+        ],
+      },
+      {
+        title: "Collaboration & reliability",
+        points: [
+          { label: "Real-time sync", text: "Conflict-free collaborative editing powered by Yjs CRDTs and PartyKit rooms, with Supabase persistence." },
+          { label: "Tested end to end", text: "521 automated tests reaching 88.75% code coverage across editor behavior, sync state, and storage." },
+        ],
+      },
+    ],
+    tech: ["Tauri", "React", "Rust", "TypeScript", "D3.js", "Supabase"],
     github: "https://github.com/Ghote-notes",
     demo: "https://ghote.dev",
     video: "/videos/ghote-demo.mp4",
