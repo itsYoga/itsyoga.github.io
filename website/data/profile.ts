@@ -173,14 +173,6 @@ export const openSource: OpenSourceProject[] = [
         detail:
           "Ran every code example in the v5 migration guide against the library and fixed the six that failed: renamed WeightConverter fields, a Llama tokenizer that called methods that don't exist, BPE merges missing the tokens they need, and image-processor backends registered through an API that was never added.",
       },
-      {
-        title: "TokenClassificationPipeline drops is_split_into_words and delimiter set at init",
-        href: "https://github.com/huggingface/transformers/issues/51800",
-        status: "reported",
-        date: "Dec. 2026",
-        detail:
-          "Options passed when building the pipeline, such as delimiter=\"\" for CJK text, are silently reset to their defaults on every call. Reported with a reproduction and a proposed fix.",
-      },
     ],
   },
   {
