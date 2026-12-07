@@ -50,6 +50,8 @@ export interface Certificate {
 export interface OpenSourceContribution {
   /** owner/name on GitHub. */
   repo: string;
+  /** The project's logo, in public/images/opensource/. */
+  icon: string;
   title: string;
   /** The pull request, or the issue when no pull request is open yet. */
   href: string;
@@ -155,6 +157,7 @@ export const experience: Experience[] = [
 export const openSource: OpenSourceContribution[] = [
   {
     repo: "huggingface/transformers",
+    icon: "/images/opensource/huggingface.png",
     title: "[docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md",
     href: "https://github.com/huggingface/transformers/pull/51807",
     issue: "https://github.com/huggingface/transformers/issues/51784",
@@ -165,6 +168,7 @@ export const openSource: OpenSourceContribution[] = [
   },
   {
     repo: "kubernetes/kubernetes",
+    icon: "/images/opensource/kubernetes.png",
     title: "client-go/rest: deep-copy ExecProvider in CopyConfig",
     href: "https://github.com/kubernetes/kubernetes/pull/144719",
     issue: "https://github.com/kubernetes/kubernetes/issues/144718",
@@ -175,6 +179,7 @@ export const openSource: OpenSourceContribution[] = [
   },
   {
     repo: "huggingface/transformers",
+    icon: "/images/opensource/huggingface.png",
     title: "TokenClassificationPipeline drops is_split_into_words and delimiter set at init",
     href: "https://github.com/huggingface/transformers/issues/51800",
     status: "reported",
@@ -184,6 +189,7 @@ export const openSource: OpenSourceContribution[] = [
   },
   {
     repo: "apple/container",
+    icon: "/images/opensource/apple.jpg",
     title: "PacketFilter skips the address-family check and deduplicates rules by substring",
     href: "https://github.com/apple/container/issues/2607",
     status: "reported",

@@ -191,7 +191,12 @@ export default function About() {
                       className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 md:gap-8 py-5 border-b border-border/60"
                     >
                       <div className="md:pt-0.5">
-                        <div className="font-mono text-sm text-foreground/85">{item.repo}</div>
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-7 h-7 shrink-0 rounded-md bg-white border border-border/60 grid place-items-center overflow-hidden">
+                            <Image src={item.icon} alt="" width={22} height={22} className="object-contain" />
+                          </span>
+                          <span className="font-mono text-sm text-foreground/85">{item.repo}</span>
+                        </div>
                         <div className="mt-1.5 flex items-center gap-3 text-xs text-muted-foreground">
                           <span
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ${
