@@ -48,10 +48,6 @@ export interface Certificate {
 }
 
 export interface OpenSourceContribution {
-  /** owner/name on GitHub. */
-  repo: string;
-  /** The project's logo, in public/images/opensource/. */
-  icon: string;
   title: string;
   /** The pull request, or the issue when no pull request is open yet. */
   href: string;
@@ -60,6 +56,15 @@ export interface OpenSourceContribution {
   status: "merged" | "in review" | "reported";
   date: string;
   detail: string;
+}
+
+export interface OpenSourceProject {
+  /** owner/name on GitHub. */
+  repo: string;
+  /** The project's logo, in public/images/opensource/. */
+  icon: string;
+  /** Merged first, then those in review, then issues without a pull request yet. */
+  contributions: OpenSourceContribution[];
 }
 
 export interface LifePhoto {
@@ -153,49 +158,69 @@ export const experience: Experience[] = [
   },
 ];
 
-// Contributions to other people's projects, merged first, then those still open.
-export const openSource: OpenSourceContribution[] = [
+// Contributions to other people's projects, one entry per project.
+export const openSource: OpenSourceProject[] = [
   {
     repo: "huggingface/transformers",
     icon: "/images/opensource/huggingface.png",
-    title: "[docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md",
-    href: "https://github.com/huggingface/transformers/pull/51807",
-    issue: "https://github.com/huggingface/transformers/issues/51784",
-    status: "merged",
-    date: "Dec. 2026",
-    detail:
-      "Ran every code example in the v5 migration guide against the library and fixed the six that failed: renamed WeightConverter fields, a Llama tokenizer that called methods that don't exist, BPE merges missing the tokens they need, and image-processor backends registered through an API that was never added.",
+    contributions: [
+      {
+        title: "[docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md",
+        href: "https://github.com/huggingface/transformers/pull/51807",
+        issue: "https://github.com/huggingface/transformers/issues/51784",
+        status: "merged",
+        date: "Dec. 2026",
+        detail:
+          "Ran every code example in the v5 migration guide against the library and fixed the six that failed: renamed WeightConverter fields, a Llama tokenizer that called methods that don't exist, BPE merges missing the tokens they need, and image-processor backends registered through an API that was never added.",
+      },
+      {
+        title: "TokenClassificationPipeline drops is_split_into_words and delimiter set at init",
+        href: "https://github.com/huggingface/transformers/issues/51800",
+        status: "reported",
+        date: "Dec. 2026",
+        detail:
+          "Options passed when building the pipeline, such as delimiter=\"\" for CJK text, are silently reset to their defaults on every call. Reported with a reproduction and a proposed fix.",
+      },
+    ],
   },
   {
     repo: "kubernetes/kubernetes",
     icon: "/images/opensource/kubernetes.png",
-    title: "client-go/rest: deep-copy ExecProvider in CopyConfig",
-    href: "https://github.com/kubernetes/kubernetes/pull/144719",
-    issue: "https://github.com/kubernetes/kubernetes/issues/144718",
-    status: "in review",
-    date: "Dec. 2026",
-    detail:
-      "CopyConfig shallow-copied ExecProvider and then wrote into the caller's copy, so printing a rest.Config overwrote its exec-plugin config and concurrent copies raced. The fix deep-copies it, with a test that fails on master under -race.",
-  },
-  {
-    repo: "huggingface/transformers",
-    icon: "/images/opensource/huggingface.png",
-    title: "TokenClassificationPipeline drops is_split_into_words and delimiter set at init",
-    href: "https://github.com/huggingface/transformers/issues/51800",
-    status: "reported",
-    date: "Dec. 2026",
-    detail:
-      "Options passed when building the pipeline, such as delimiter=\"\" for CJK text, are silently reset to their defaults on every call. Reported with a reproduction and a proposed fix.",
+    contributions: [
+      {
+        title: "client-go/rest: deep-copy ExecProvider in CopyConfig",
+        href: "https://github.com/kubernetes/kubernetes/pull/144719",
+        issue: "https://github.com/kubernetes/kubernetes/issues/144718",
+        status: "in review",
+        date: "Dec. 2026",
+        detail:
+          "CopyConfig shallow-copied ExecProvider and then wrote into the caller's copy, so printing a rest.Config overwrote its exec-plugin config and concurrent copies raced. The fix deep-copies it, with a test that fails on master under -race.",
+      },
+      {
+        title: "kubectl/diff: synchronize tracker.MarkVisited for concurrent diffing",
+        href: "https://github.com/kubernetes/kubernetes/pull/144721",
+        issue: "https://github.com/kubernetes/kubernetes/issues/144720",
+        status: "in review",
+        date: "Dec. 2026",
+        detail:
+          "kubectl diff with --prune and --concurrency above 1 marked visited objects from several goroutines into unguarded maps, crashing with a concurrent map write. The fix adds a mutex, with regression tests that drive the concurrent visitor.",
+      },
+    ],
   },
   {
     repo: "apple/container",
     icon: "/images/opensource/apple.jpg",
-    title: "PacketFilter skips the address-family check and deduplicates rules by substring",
-    href: "https://github.com/apple/container/issues/2607",
-    status: "reported",
-    date: "Dec. 2026",
-    detail:
-      "A type(of:) guard that is always true lets IPv4-to-IPv6 redirect rules into pf.conf, and a substring check skips the rule for foo.test once foo.test.bar exists. Reported with failing tests and a proposed fix.",
+    contributions: [
+      {
+        title: "Fix address family check and line deduplication in PacketFilter",
+        href: "https://github.com/apple/container/pull/2608",
+        issue: "https://github.com/apple/container/issues/2607",
+        status: "in review",
+        date: "Dec. 2026",
+        detail:
+          "A type(of:) guard that is always true let IPv4-to-IPv6 redirect rules into pf.conf, and a substring check skipped the rule for foo.test once foo.test.bar existed. The fix compares address families and deduplicates by exact line, with tests for both.",
+      },
+    ],
   },
 ];
 

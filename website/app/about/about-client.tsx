@@ -182,58 +182,69 @@ export default function About() {
             >
               <h2 className="pill-label mb-6">Open Source</h2>
               <ul className="border-t border-border/60">
-                {openSource.map((item) => {
-                  const StatusIcon =
-                    item.status === "merged" ? GitMerge : item.status === "in review" ? GitPullRequest : CircleDot;
-                  return (
-                    <li key={item.href} className="py-6 border-b border-border/60">
-                      {/* One column on every screen: the meta row wraps instead of crowding the title. */}
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
-                        <span className="flex min-w-0 items-center gap-2">
-                          <span className="w-6 h-6 shrink-0 rounded-md bg-white border border-border/60 grid place-items-center overflow-hidden">
-                            <Image src={item.icon} alt="" width={18} height={18} className="object-contain" />
-                          </span>
-                          <span className="min-w-0 font-mono text-[13px] text-foreground/85 break-all">{item.repo}</span>
-                        </span>
-                        <span
-                          className={`inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full border ${
-                            item.status === "merged"
-                              ? "border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400"
-                              : item.status === "in review"
-                                ? "border-green-600/30 bg-green-600/10 text-green-700 dark:text-green-400"
-                                : "border-border bg-accent/40"
-                          }`}
-                        >
-                          <StatusIcon className="w-3 h-3" />
-                          {item.status === "merged" ? "Merged" : item.status === "in review" ? "In review" : "Issue reported"}
-                        </span>
-                        <span className="shrink-0 tabular-nums">{item.date}</span>
-                      </div>
-                      <div className="mt-3">
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group font-semibold text-foreground leading-snug [overflow-wrap:anywhere] hover:text-primary transition-colors"
-                        >
-                          {item.title}
-                          <ExternalLink className="inline-block w-3.5 h-3.5 ml-1.5 -mt-0.5 align-middle opacity-50 group-hover:opacity-100" />
-                        </a>
-                        <p className="mt-1.5 max-w-3xl text-muted-foreground leading-relaxed [overflow-wrap:anywhere]">{item.detail}</p>
-                        {item.issue && (
-                          <a
-                            href={item.issue}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-1.5 inline-block text-sm text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary"
-                          >
-                            Issue #{item.issue.split("/").pop()}
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
+                {openSource.map((project) => (
+                  <li key={project.repo} className="py-6 border-b border-border/60">
+                    {/* One column on every screen: a project's name, then its contributions beneath it. */}
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="w-7 h-7 shrink-0 rounded-md bg-white border border-border/60 grid place-items-center overflow-hidden">
+                        <Image src={project.icon} alt="" width={20} height={20} className="object-contain" />
+                      </span>
+                      <a
+                        href={`https://github.com/${project.repo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-w-0 font-mono text-sm text-foreground/85 break-all hover:text-primary transition-colors"
+                      >
+                        {project.repo}
+                      </a>
+                    </div>
+                    <ol className="mt-4 ml-3.5 space-y-6 border-l-2 border-primary/30 pl-5">
+                      {project.contributions.map((item) => {
+                        const StatusIcon =
+                          item.status === "merged" ? GitMerge : item.status === "in review" ? GitPullRequest : CircleDot;
+                        return (
+                          <li key={item.href}>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
+                              <span
+                                className={`inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full border ${
+                                  item.status === "merged"
+                                    ? "border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400"
+                                    : item.status === "in review"
+                                      ? "border-green-600/30 bg-green-600/10 text-green-700 dark:text-green-400"
+                                      : "border-border bg-accent/40"
+                                }`}
+                              >
+                                <StatusIcon className="w-3 h-3" />
+                                {item.status === "merged" ? "Merged" : item.status === "in review" ? "In review" : "Issue reported"}
+                              </span>
+                              <span className="shrink-0 tabular-nums">{item.date}</span>
+                            </div>
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group mt-2 block font-semibold text-foreground leading-snug [overflow-wrap:anywhere] hover:text-primary transition-colors"
+                            >
+                              {item.title}
+                              <ExternalLink className="inline-block w-3.5 h-3.5 ml-1.5 -mt-0.5 align-middle opacity-50 group-hover:opacity-100" />
+                            </a>
+                            <p className="mt-1.5 max-w-3xl text-muted-foreground leading-relaxed [overflow-wrap:anywhere]">{item.detail}</p>
+                            {item.issue && (
+                              <a
+                                href={item.issue}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1.5 inline-block text-sm text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary"
+                              >
+                                Issue #{item.issue.split("/").pop()}
+                              </a>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </li>
+                ))}
               </ul>
             </motion.section>
 
