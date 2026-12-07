@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import EditorialHeader from "@/components/EditorialHeader";
 import {
-  ExternalLink, MapPin, Calendar, Download, Camera, Trophy
+  ExternalLink, MapPin, Calendar, Download, Camera, Trophy, GitMerge, GitPullRequest, CircleDot
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +18,7 @@ import {
   SiClaude, SiOpenai, SiGithubcopilot, SiGooglegemini, SiFigma,
 } from "react-icons/si";
 import { skills } from "@/data/skills";
-import { awards, certificates, education, experience, languages, lifePhotos } from "@/data/profile";
+import { awards, certificates, education, experience, languages, lifePhotos, openSource } from "@/data/profile";
 import { site, socials } from "@/data/site";
 
 // Icon per skill — skills without an entry render as plain chips.
@@ -171,6 +171,69 @@ export default function About() {
                   </div>
                 ))}
               </div>
+            </motion.section>
+
+            {/* Open Source Section */}
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="pill-label mb-6">Open Source</h2>
+              <ul className="border-t border-border/60">
+                {openSource.map((item) => {
+                  const StatusIcon =
+                    item.status === "merged" ? GitMerge : item.status === "in review" ? GitPullRequest : CircleDot;
+                  return (
+                    <li
+                      key={item.href}
+                      className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 md:gap-8 py-5 border-b border-border/60"
+                    >
+                      <div className="md:pt-0.5">
+                        <div className="font-mono text-sm text-foreground/85">{item.repo}</div>
+                        <div className="mt-1.5 flex items-center gap-3 text-xs text-muted-foreground">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ${
+                              item.status === "merged"
+                                ? "border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400"
+                                : item.status === "in review"
+                                  ? "border-green-600/30 bg-green-600/10 text-green-700 dark:text-green-400"
+                                  : "border-border bg-accent/40"
+                            }`}
+                          >
+                            <StatusIcon className="w-3 h-3" />
+                            {item.status === "merged" ? "Merged" : item.status === "in review" ? "In review" : "Issue reported"}
+                          </span>
+                          <span className="tabular-nums">{item.date}</span>
+                        </div>
+                      </div>
+                      <div>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-start gap-1.5 font-semibold text-foreground leading-snug hover:text-primary transition-colors"
+                        >
+                          {item.title}
+                          <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 opacity-50 group-hover:opacity-100" />
+                        </a>
+                        <p className="mt-1.5 text-muted-foreground leading-relaxed">{item.detail}</p>
+                        {item.issue && (
+                          <a
+                            href={item.issue}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1.5 inline-block text-sm text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary"
+                          >
+                            Issue #{item.issue.split("/").pop()}
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </motion.section>
 
             {/* Awards Section */}

@@ -7,7 +7,7 @@ Edit the data file, run `npm run build` (or just push — CI builds it), done.
 |---|---|
 | Projects (portfolio cards, detail pages, homepage, terminal, ⌘K search, sitemap) | `data/projects.ts` |
 | Bio text | `app/about/about-client.tsx` |
-| Experience, education, awards, languages, life photos | `data/profile.ts` |
+| Experience, open-source contributions, education, awards, languages, life photos | `data/profile.ts` |
 | Technical skills on About | `data/skills.ts` |
 | Name, email, social links, resume path, nav pages | `data/site.ts` |
 | Photography collections (film rolls) | `data/photography.ts` + `public/photography/` |

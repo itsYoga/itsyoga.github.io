@@ -47,6 +47,19 @@ export interface Certificate {
   figure?: string;
 }
 
+export interface OpenSourceContribution {
+  /** owner/name on GitHub. */
+  repo: string;
+  title: string;
+  /** The pull request, or the issue when no pull request is open yet. */
+  href: string;
+  /** The issue the pull request fixes, if there is one. */
+  issue?: string;
+  status: "merged" | "in review" | "reported";
+  date: string;
+  detail: string;
+}
+
 export interface LifePhoto {
   src: string;
   alt: string;
@@ -135,6 +148,48 @@ export const experience: Experience[] = [
         caption: "ITRI summer internship",
       },
     ],
+  },
+];
+
+// Contributions to other people's projects, merged first, then those still open.
+export const openSource: OpenSourceContribution[] = [
+  {
+    repo: "huggingface/transformers",
+    title: "[docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md",
+    href: "https://github.com/huggingface/transformers/pull/51807",
+    issue: "https://github.com/huggingface/transformers/issues/51784",
+    status: "merged",
+    date: "Dec. 2026",
+    detail:
+      "Ran every code example in the v5 migration guide against the library and fixed the six that failed: renamed WeightConverter fields, a Llama tokenizer that called methods that don't exist, BPE merges missing the tokens they need, and image-processor backends registered through an API that was never added.",
+  },
+  {
+    repo: "kubernetes/kubernetes",
+    title: "client-go/rest: deep-copy ExecProvider in CopyConfig",
+    href: "https://github.com/kubernetes/kubernetes/pull/144719",
+    issue: "https://github.com/kubernetes/kubernetes/issues/144718",
+    status: "in review",
+    date: "Dec. 2026",
+    detail:
+      "CopyConfig shallow-copied ExecProvider and then wrote into the caller's copy, so printing a rest.Config overwrote its exec-plugin config and concurrent copies raced. The fix deep-copies it, with a test that fails on master under -race.",
+  },
+  {
+    repo: "huggingface/transformers",
+    title: "TokenClassificationPipeline drops is_split_into_words and delimiter set at init",
+    href: "https://github.com/huggingface/transformers/issues/51800",
+    status: "reported",
+    date: "Dec. 2026",
+    detail:
+      "Options passed when building the pipeline, such as delimiter=\"\" for CJK text, are silently reset to their defaults on every call. Reported with a reproduction and a proposed fix.",
+  },
+  {
+    repo: "apple/container",
+    title: "PacketFilter skips the address-family check and deduplicates rules by substring",
+    href: "https://github.com/apple/container/issues/2607",
+    status: "reported",
+    date: "Dec. 2026",
+    detail:
+      "A type(of:) guard that is always true lets IPv4-to-IPv6 redirect rules into pf.conf, and a substring check skips the rule for foo.test once foo.test.bar exists. Reported with failing tests and a proposed fix.",
   },
 ];
 
