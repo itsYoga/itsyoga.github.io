@@ -4,7 +4,7 @@ import AboutClient from "./about-client";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "AI Engineer & Full-Stack Developer. Computer Science graduate from National Taiwan Ocean University, based in Taipei.",
+    "AI Engineer & Full-Stack Developer. Incoming M.S. in CSIE at National Cheng Kung University (Sep. 2027); B.S. in Computer Science from National Taiwan Ocean University.",
 };
 
 export default function Page() {

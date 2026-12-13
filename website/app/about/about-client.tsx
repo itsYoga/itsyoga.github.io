@@ -64,8 +64,9 @@ export default function About() {
               <div className="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14 items-center">
               <div className="space-y-6 md:col-span-3">
                 <p className="text-xl md:text-2xl leading-relaxed text-foreground/80">
-                  I&apos;m a Computer Science and Engineering graduate of National Taiwan Ocean University
-                  (Class of 2026). RiffNode — a guitar effects studio
+                  I&apos;m an incoming M.S. student in Computer Science and Information Engineering at National
+                  Cheng Kung University (starting Sep. 2027) and a Computer Science and Engineering graduate of
+                  National Taiwan Ocean University (Class of 2026). RiffNode — a guitar effects studio
                   built entirely with native Apple frameworks —{" "}
                   <a
                     href="https://udn.com/news/story/6928/9489917"

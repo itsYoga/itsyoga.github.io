@@ -337,7 +337,7 @@ export default function Terminal() {
                 <span className="font-semibold">YuJia Liang</span> — ML &amp; Systems Engineer · Apple Platforms · Computer Vision &amp; Audio
               </p>
               <p className="text-zinc-300">
-                B.S. in Computer Science and Engineering, National Taiwan Ocean University (Class of 2026).
+                Incoming M.S. in CSIE, National Cheng Kung University (starting Sep. 2027) · B.S. in CSE, National Taiwan Ocean University (Class of 2026).
               </p>
               <p className="text-zinc-400">
                 Apple WWDC26 Swift Student Challenge Winner · former ITRI AI Research Intern · iOS Teaching Assistant.
@@ -479,16 +479,18 @@ export default function Terminal() {
         }
 
         if (normalized === "about.txt" || normalized === "about") {
-          const ntou = education[0];
+          const universityEdu = education.slice(0, 2);
           return {
             ok: true,
             output: (
               <div className="space-y-2 py-0.5">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-zinc-500">Education</p>
-                  <p className="text-zinc-200">
-                    {ntou.school} — {ntou.degree} ({ntou.period})
-                  </p>
+                  {universityEdu.map((edu) => (
+                    <p key={edu.school} className="text-zinc-200">
+                      {edu.school} — {edu.degree} ({edu.period})
+                    </p>
+                  ))}
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-wider text-zinc-500">Awards</p>
@@ -711,7 +713,7 @@ export default function Terminal() {
                 <p className="text-zinc-700 select-none">──────────────────────────</p>
                 {[
                   ["role", "ML & Systems Engineer · Apple Platforms"],
-                  ["edu", "NTOU Computer Science, Class of 2026"],
+                  ["edu", "Incoming M.S. @ NCKU CSIE (Sep. 2027) · B.S. @ NTOU CS '26"],
                   ["award", "Apple WWDC26 Swift Student Challenge Winner"],
                   ["exp", "iOS TA @ NTOU · AI Research Intern @ ITRI"],
                   ["langs", "Mandarin · English (TOEFL 110 / TOEIC 920) · 日本語 (N3)"],

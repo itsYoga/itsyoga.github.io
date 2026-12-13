@@ -76,6 +76,13 @@ export interface LifePhoto {
 
 export const education: Education[] = [
   {
+    school: "National Cheng Kung University",
+    degree: "Incoming M.S. in Computer Science and Information Engineering",
+    location: "Tainan, Taiwan",
+    period: "Starting Sep. 2027",
+    logo: "/images/schools/ncku.png",
+  },
+  {
     school: "National Taiwan Ocean University",
     degree: "B.S. in Computer Science and Engineering",
     location: "Keelung, Taiwan",
