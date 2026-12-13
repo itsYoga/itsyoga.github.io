@@ -1,39 +1,38 @@
 "use client";
 
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import EditorialHeader from "@/components/EditorialHeader";
 import {
-  ExternalLink, MapPin, Calendar, Download, Camera, Trophy, GitMerge, GitPullRequest, CircleDot
+  ExternalLink, MapPin, Calendar, Download, Camera, Trophy, GitMerge, GitPullRequest, CircleDot,
+  Database, ScanSearch, FileSearch,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { SiSpotify } from "react-icons/si";
-import type { IconType } from "react-icons";
 import {
-  SiPython, SiCplusplus, SiTypescript, SiSwift, SiDart, SiPostgresql,
-  SiPytorch, SiTensorflow, SiOpencv, SiOnnx, SiScikitlearn,
-  SiReact, SiNextdotjs, SiFlutter, SiFastapi, SiNodedotjs,
-  SiDocker, SiFirebase, SiRedis, SiRust, SiTauri, SiTailwindcss,
-  SiOpenjdk, SiSupabase, SiGit, SiGithubactions, SiPytest, SiVitest,
-  SiClaude, SiOpenai, SiGithubcopilot, SiGooglegemini, SiFigma,
+  SiPython, SiCplusplus, SiTypescript, SiSwift, SiPostgresql, SiMongodb,
+  SiPytorch, SiOpencv, SiOnnx, SiNvidia, SiRos, SiScikitlearn,
+  SiReact, SiNextdotjs, SiFastapi, SiGooglecloud,
+  SiDocker, SiFirebase, SiRedis, SiRust,
+  SiGit, SiGithubactions, SiPytest,
+  SiClaude, SiOpenai, SiGithubcopilot, SiGooglegemini,
 } from "react-icons/si";
 import { skills } from "@/data/skills";
 import { awards, certificates, education, experience, languages, lifePhotos, openSource } from "@/data/profile";
 import { site, socials } from "@/data/site";
 
 // Icon per skill — skills without an entry render as plain chips.
-const skillIcons: Record<string, IconType> = {
+const skillIcons: Record<string, ComponentType<{ className?: string }>> = {
   "Python": SiPython, "TypeScript": SiTypescript, "Rust": SiRust, "Swift": SiSwift,
-  "Dart": SiDart, "C++": SiCplusplus, "Java": SiOpenjdk,
-  "PyTorch": SiPytorch, "TensorFlow": SiTensorflow, "OpenCV": SiOpencv,
-  "ONNX": SiOnnx, "scikit-learn": SiScikitlearn,
-  "React": SiReact, "Next.js": SiNextdotjs, "SwiftUI": SiSwift, "Flutter": SiFlutter,
-  "Tauri": SiTauri, "Tailwind": SiTailwindcss,
-  "FastAPI": SiFastapi, "Node.js": SiNodedotjs, "PostgreSQL": SiPostgresql,
-  "Redis": SiRedis, "Firebase": SiFirebase, "Supabase": SiSupabase, "Docker": SiDocker,
-  "Git": SiGit, "GitHub Actions": SiGithubactions, "pytest": SiPytest, "Vitest": SiVitest,
-  "Claude": SiClaude, "ChatGPT": SiOpenai, "GitHub Copilot": SiGithubcopilot,
-  "Gemini": SiGooglegemini, "Figma": SiFigma,
+  "C++": SiCplusplus, "SQL": Database,
+  "PyTorch": SiPytorch, "OpenCV": SiOpencv, "YOLO": ScanSearch,
+  "ONNX": SiOnnx, "TensorRT": SiNvidia, "ROS": SiRos, "scikit-learn": SiScikitlearn, "RAG": FileSearch,
+  "React": SiReact, "Next.js": SiNextdotjs,
+  "FastAPI": SiFastapi, "PostgreSQL": SiPostgresql, "MongoDB": SiMongodb,
+  "Redis": SiRedis, "Firebase": SiFirebase, "Docker": SiDocker, "GCP": SiGooglecloud,
+  "Git": SiGit, "GitHub Actions": SiGithubactions, "pytest": SiPytest, "SwiftPM": SiSwift,
+  "Claude": SiClaude, "ChatGPT": SiOpenai, "GitHub Copilot": SiGithubcopilot, "Gemini": SiGooglegemini,
 };
 
 export default function About() {
