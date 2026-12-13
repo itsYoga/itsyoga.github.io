@@ -64,10 +64,8 @@ export default function About() {
               <div className="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14 items-center">
               <div className="space-y-6 md:col-span-3">
                 <p className="text-xl md:text-2xl leading-relaxed text-foreground/80">
-                  I&apos;m an incoming M.S. student in Computer Science and Information Engineering at National
-                  Cheng Kung University (starting Sep. 2027) and a Computer Science and Engineering graduate of
-                  National Taiwan Ocean University (Class of 2026). RiffNode — a guitar effects studio
-                  built entirely with native Apple frameworks —{" "}
+                  I&apos;m an incoming CSIE M.S. student at National Cheng Kung University (Sep. 2027),
+                  following my B.S. in CS from NTOU. My native Apple guitar studio, RiffNode,{" "}
                   <a
                     href="https://udn.com/news/story/6928/9489917"
                     target="_blank"
@@ -77,15 +75,12 @@ export default function About() {
                     won the Apple WWDC26 Swift Student Challenge
                   </a>.
                 </p>
-                <p className="text-lg md:text-xl leading-relaxed text-foreground/70">
-                  At ITRI I trained and deployed multi-task driving-perception models down to a Jetson Nano.
-                  My capstone team&apos;s volleyball analysis system won the department&apos;s
-                  Software Development Silver Award, and I have kept building it as a research project —
-                  from one camera to the court in metres, tracked players and 3D ball flights. Lately I have been
-                  testing whether standard disentanglement can remove the source information a guitar-tone model&apos;s
-                  reference carries, and building Soredemo, a Mac
-                  screen recorder whose recordings your own coding agent cuts into launch videos. I like working across the stack — on-device ML,
-                  audio DSP, systems Swift — and turning hard problems into things people can actually use.
+                <p className="text-base md:text-lg leading-relaxed text-foreground/70">
+                  Previously, I interned at ITRI deploying multi-task driving-perception models to Jetson Nano,
+                  and built a single-camera volleyball analysis system from capstone into an ongoing research
+                  project. Lately I&apos;ve been auditing reference-conditioned guitar tone models and building
+                  Soredemo, a Mac screen recorder with agent-driven editing. I enjoy working across on-device ML,
+                  audio DSP, and systems Swift.
                 </p>
               </div>
               <div className="md:col-span-2">
