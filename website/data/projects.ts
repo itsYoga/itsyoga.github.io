@@ -269,7 +269,6 @@ export const projects: Project[] = [
           { label: "No stroke edits", text: "Unlike spatial-transform illusions or sequential stroke addition, every curve stays fixed in place across the entire weight sweep." },
         ],
         media: [
-          { src: "/videos/weight-to-reveal-teaser.mp4", kind: "video", poster: "/images/projects/weight-to-reveal/lotus-cat.png", caption: "1080p teaser — continuous stroke thickening across six illusion pairs" },
           { src: "/images/projects/weight-to-reveal/lotus-cat.png", caption: "Lotus flower (thin) → Sitting cat (bold)" },
           { src: "/images/projects/weight-to-reveal/rose-rabbit.png", caption: "Blooming rose (thin) → Sitting rabbit (bold)" },
         ],

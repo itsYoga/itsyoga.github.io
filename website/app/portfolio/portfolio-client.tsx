@@ -73,7 +73,7 @@ export default function Portfolio() {
           <div className="mb-14 lg:mb-20">
             <EditorialHeader
               title="Selected Works"
-              subtitle="Six projects across on-device audio, computer vision, research and developer tools — each with my role, the timeline and the numbers behind it."
+              subtitle="Six projects across on-device audio, computer vision, graphics research, and developer tools — each with my role, timeline, and engineering breakdown."
               size="large"
             />
           </div>

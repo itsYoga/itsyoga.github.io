@@ -101,6 +101,7 @@ export default function Home() {
             <img
               src="/images/projects/riffnode/interview.jpg"
               alt="YuJia Liang with a guitar and the RiffNode spectrum on a laptop"
+              fetchPriority="high"
               className="w-full aspect-[4/3] md:aspect-[4/5] object-cover object-top rounded-2xl border border-border/50 shadow-lg"
             />
           </motion.div>
@@ -165,7 +166,7 @@ export default function Home() {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">Let&apos;s work together</h2>
             <p className="text-muted-foreground max-w-md">
-              Open to full-time roles, research collaborations, and interesting projects.
+              Open to internships, research collaborations, and interesting projects.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
