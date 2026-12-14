@@ -77,9 +77,10 @@ export default function About() {
                 <p className="text-base md:text-lg leading-relaxed text-foreground/70">
                   Previously, I interned at ITRI deploying multi-task driving-perception models to Jetson Nano,
                   and built a single-camera volleyball analysis system from capstone into an ongoing research
-                  project. Lately I&apos;ve been auditing reference-conditioned guitar tone models and building
-                  Soredemo, a Mac screen recorder with agent-driven editing. I enjoy working across on-device ML,
-                  audio DSP, and systems Swift.
+                  project. Lately I&apos;ve been auditing AI music detectors under real room acoustics and
+                  platform edits (OverAir), exploring stroke-weight vector illusions (Weight to Reveal),
+                  and building Soredemo, a Mac screen recorder with agent-driven editing. I enjoy working
+                  across on-device ML, audio DSP, and systems Swift.
                 </p>
               </div>
               <div className="md:col-span-2">
