@@ -204,11 +204,6 @@ export const projects: Project[] = [
     role: "Solo developer",
     period: "Aug. 2026 – present",
     team: "Individual · open source (MIT)",
-    metrics: [
-      { value: "770", label: "commits since August 2026, about 136k lines of Swift" },
-      { value: "0", label: "third-party dependencies" },
-      { value: "1 undo", label: "takes back any edit, by a person or the agent, named with its reason" },
-    ],
     title: "Soredemo",
     shortDesc: "Record a feature on your Mac; your own coding agent cuts it into a launch video",
     overview: "A Mac screen recorder that keeps its reasons — and hands the take to your own Claude Code or Codex to cut into a 20–40 second feature launch video.",
@@ -261,11 +256,6 @@ export const projects: Project[] = [
     role: "Independent researcher",
     period: "Dec. 2026",
     team: "Individual · open source (MIT)",
-    metrics: [
-      { value: "36", label: "fixed 4-point cubic Bézier curves — no strokes added, removed, or moved" },
-      { value: "100–900", label: "OpenType Variable Font wght axis compiled directly from optimized skeletons" },
-      { value: "6 pairs", label: "interactive SVG illusions in the live playground" },
-    ],
     title: "Weight to Reveal",
     shortDesc: "One fixed 2D vector skeleton shifts into a different image purely by thickening its stroke width",
     overview:
@@ -362,54 +352,10 @@ export const projects: Project[] = [
     accent: "from-rose-500 to-orange-500",
   },
   {
-    id: "oops",
-    role: "Solo developer",
-    period: "Jul. 2026",
-    team: "Individual",
-    metrics: [
-      { value: "4", label: "verbs: run, diff, undo, commit" },
-      { value: "O(1)", label: "undo on both backends" },
-      { value: "2", label: "backends: Linux OverlayFS, macOS APFS" },
-    ],
-    title: "oops",
-    shortDesc: "Any command can be undone — a sandbox layer for the AI-agent era",
-    overview: "A command-line safety layer in Rust: any command runs in a copy-on-write sandbox, and nothing touches your files until you say so — so a coding agent can run at full speed without permission-prompt fatigue. Published on crates.io as oops-sh.",
-    story: [
-      {
-        title: "Four verbs",
-        points: [
-          { label: "oops run", text: "Executes any command inside a lightweight copy-on-write sandbox." },
-          { label: "oops diff", text: "Shows what it created, modified or deleted; --porcelain is a stable, sorted interface for scripts and agents." },
-          { label: "oops undo · commit", text: "Throw it all away, or keep it." },
-        ],
-      },
-      {
-        title: "Two backends, honest guarantees",
-        points: [
-          { label: "Linux", text: "Rootless OverlayFS in a nested user namespace the command cannot dismantle — “it never happened”." },
-          { label: "macOS", text: "APFS clonefile snapshot and restore — “it can always be put back”. O(1) undo on both." },
-          { label: "Anywhere else", text: "It refuses to run rather than run unsandboxed." },
-        ],
-      },
-    ],
-    tech: ["Rust", "OverlayFS", "Linux namespaces", "APFS"],
-    github: "https://github.com/itsYoga/oops",
-    demo: null,
-    links: [{ label: "crates.io", href: "https://crates.io/crates/oops-sh" }],
-    video: null,
-    thumb: "/images/projects/oops.jpg",
-    accent: "from-zinc-600 to-slate-800",
-  },
-  {
     id: "ghote",
     role: "Creator & developer",
     period: "2025",
     team: "Open source",
-    metrics: [
-      { value: "88.75%", label: "test coverage across 521 automated tests" },
-      { value: "100% local", label: "RAG retrieval with on-device Transformers.js embeddings" },
-      { value: "CRDT", label: "real-time multiplayer editing over PartyKit and Yjs" },
-    ],
     title: "Ghote Notes",
     shortDesc: "Local-first, AI-powered note-taking for macOS",
     overview:
