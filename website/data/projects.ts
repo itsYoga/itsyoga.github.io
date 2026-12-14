@@ -257,6 +257,63 @@ export const projects: Project[] = [
     accent: "from-slate-500 to-zinc-600",
   },
   {
+    id: "weight-to-reveal",
+    role: "Independent researcher",
+    period: "Dec. 2026",
+    team: "Individual · open source (MIT)",
+    metrics: [
+      { value: "36", label: "fixed 4-point cubic Bézier curves — no strokes added, removed, or moved" },
+      { value: "100–900", label: "OpenType Variable Font wght axis compiled directly from optimized skeletons" },
+      { value: "6 pairs", label: "interactive SVG illusions in the live playground" },
+    ],
+    title: "Weight to Reveal",
+    shortDesc: "One fixed 2D vector skeleton shifts into a different image purely by thickening its stroke width",
+    overview:
+      "Semantic 2D vector illusions via differentiable stroke-weight topology: 36 fixed cubic Bézier curves read as one concept in thin line art and reveal another purely by uniformly thickening stroke width — compiled into an interactive SVG playground and a real OpenType Variable Font.",
+    story: [
+      {
+        title: "Pure stroke-weight illusion",
+        summary: "Both concepts share the exact same 2D vector skeleton — only the uniform stroke radius changes.",
+        points: [
+          { label: "Topological phase transition", text: "As stroke radius increases, nearby curves fuse, gaps close, and holes fill, flipping a thin line sketch into a completely different bold silhouette." },
+          { label: "No stroke edits", text: "Unlike spatial-transform illusions or sequential stroke addition, every curve stays fixed in place across the entire weight sweep." },
+        ],
+        media: [
+          { src: "/videos/weight-to-reveal-teaser.mp4", kind: "video", poster: "/images/projects/weight-to-reveal/lotus-cat.png", caption: "1080p teaser — continuous stroke thickening across six illusion pairs" },
+          { src: "/images/projects/weight-to-reveal/lotus-cat.png", caption: "Lotus flower (thin) → Sitting cat (bold)" },
+          { src: "/images/projects/weight-to-reveal/rose-rabbit.png", caption: "Blooming rose (thin) → Sitting rabbit (bold)" },
+        ],
+      },
+      {
+        title: "Differentiable SDF rasterizer & guidance",
+        summary: "Evaluates the unsigned distance field once and renders both thin and bold views via differentiable level-set thresholding.",
+        points: [
+          { label: "Unified SDF renderer", text: "Renders thin and bold views from one distance field with geometric temperature annealing and smooth-min, preserving interior gradients even after thick strokes merge." },
+          { label: "Annealed SDS & anti-leak", text: "Jointly optimizes 36 direct 4-point cubic Bézier curves with Stable Diffusion SDS (t_max 0.95 → 0.55), a low-pass CLIP anti-leak penalty, and Gap-Band topology control." },
+        ],
+        media: [
+          { src: "/images/projects/weight-to-reveal/method-pipeline.svg", caption: "Method pipeline: unified SDF rendering, annealed SDS, low-pass anti-leak, and Gap-Band control" },
+          { src: "/images/projects/weight-to-reveal/tree-deer.png", caption: "Bare tree (thin) → Deer (bold)" },
+          { src: "/images/projects/weight-to-reveal/palm-flamingo.png", caption: "Palm tree (thin) → Flamingo (bold)" },
+        ],
+      },
+      {
+        title: "Compiled into a real Variable Font",
+        points: [
+          { label: "Native OpenType fvar/gvar", text: "A custom font compiler converts optimized skeletons directly into .ttf and .woff2 Variable Fonts with a continuous wght axis (100–900)." },
+          { label: "Standard CSS font-weight", text: "Any browser can animate the illusion at hardware-accelerated frame rates with a single CSS font-weight slider." },
+        ],
+      },
+    ],
+    tech: ["Python", "PyTorch", "Stable Diffusion", "CLIP", "SVG", "OpenType Variable Fonts"],
+    github: "https://github.com/itsYoga/weight-to-reveal",
+    demo: "https://itsyoga.github.io/weight-to-reveal/",
+    demoLabel: "Interactive Demo",
+    video: "/videos/weight-to-reveal-teaser.mp4",
+    thumb: "/images/projects/weight-to-reveal/lotus-cat.png",
+    accent: "from-sky-500 to-emerald-500",
+  },
+  {
     id: "toneleak",
     role: "Independent researcher",
     period: "Aug. 2026 – present",
